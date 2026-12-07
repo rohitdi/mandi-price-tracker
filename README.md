@@ -50,6 +50,14 @@ Seeded 8 sample mandi price record(s).
 [missing_key] DATA_GOV_API_KEY is not configured. Showing locally cached/sample data.
 ```
 
+Download all matching cached price records as CSV using the same state, district, market and commodity filters as the dashboard:
+
+```bash
+curl "http://127.0.0.1:8002/api/prices.csv?commodity=Onion" -o mandi-prices.csv
+```
+
+The export includes dates, locations, commodity/variety and minimum, modal and maximum prices. An empty result contains the header row only.
+
 ## Running tests
 
 ```bash

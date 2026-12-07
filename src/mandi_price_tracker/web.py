@@ -1,9 +1,11 @@
 """FastAPI searchable web UI and JSON API for mandi-price-tracker."""
 
+import csv
+import io
 import os
 from pathlib import Path
 from fastapi import FastAPI, Query
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 
 from .db import MandiStore
 from .fetcher import DEFAULT_RESOURCE_ID, fetch_and_store, seed_sample_data
@@ -122,6 +124,25 @@ def create_app(db_path: Path, sample_path: Path | None = None) -> FastAPI:
             "records": store.search_prices(state=state, district=district, market=market, commodity=commodity),
             "filters": store.list_filters(),
         }
+
+    @app.get("/api/prices.csv")
+    def export_prices(
+        state: str = Query(""),
+        district: str = Query(""),
+        market: str = Query(""),
+        commodity: str = Query(""),
+    ):
+        fields = ["arrival_date", "state", "district", "market", "commodity", "variety", "min_price", "modal_price", "max_price"]
+        output = io.StringIO(newline="")
+        writer = csv.DictWriter(output, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(store.search_prices(
+            state=state, district=district, market=market, commodity=commodity, limit=-1,
+        ))
+        return Response(
+            output.getvalue(), media_type="text/csv",
+            headers={"Content-Disposition": 'attachment; filename="mandi-prices.csv"'},
+        )
 
     @app.get("/api/trend")
     def get_trend(commodity: str = Query(...), market: str = Query("")):
