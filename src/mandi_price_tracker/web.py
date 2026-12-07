@@ -1,9 +1,11 @@
 """FastAPI searchable web UI and JSON API for mandi-price-tracker."""
 
+import csv
+import io
 import os
 from pathlib import Path
 from fastapi import FastAPI, Query
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 
 from .db import MandiStore
 from .fetcher import DEFAULT_RESOURCE_ID, fetch_and_store, seed_sample_data
@@ -43,6 +45,7 @@ HTML_PAGE = """<!doctype html>
     <svg id="chart" viewBox="0 0 600 160" style="width:100%; max-height:170px; background:#f8fafc; border-radius:8px;"></svg>
   </div>
   <div class="card">
+    <a id="export" href="/api/prices.csv">Download CSV</a>
     <table>
       <thead><tr><th>Date</th><th>State</th><th>District</th><th>Market</th><th>Commodity</th><th>Min</th><th>Modal</th><th>Max</th></tr></thead>
       <tbody id="rows"></tbody>
@@ -61,6 +64,7 @@ async function loadData() {
   });
   const res = await fetch("/api/prices?" + qs.toString());
   const data = await res.json();
+  document.getElementById("export").href = "/api/prices.csv?" + qs.toString();
   document.getElementById("rows").innerHTML = data.records.map(r =>
     `<tr><td>${r.arrival_date}</td><td>${r.state}</td><td>${r.district}</td><td>${r.market}</td><td>${r.commodity} (${r.variety})</td><td>₹${r.min_price}</td><td><strong>₹${r.modal_price}</strong></td><td>₹${r.max_price}</td></tr>`
   ).join("") || "<tr><td colspan='8'>No matching records.</td></tr>";
@@ -122,6 +126,19 @@ def create_app(db_path: Path, sample_path: Path | None = None) -> FastAPI:
             "records": store.search_prices(state=state, district=district, market=market, commodity=commodity),
             "filters": store.list_filters(),
         }
+
+    @app.get("/api/prices.csv", response_class=Response)
+    def export_prices(state: str = "", district: str = "", market: str = "", commodity: str = ""):
+        rows = store.search_prices(state=state, district=district, market=market, commodity=commodity)
+        output = io.StringIO(newline="")
+        writer = csv.DictWriter(output, fieldnames=(
+            "arrival_date", "state", "district", "market", "commodity", "variety",
+            "min_price", "modal_price", "max_price",
+        ))
+        writer.writeheader()
+        writer.writerows(rows)
+        return Response(output.getvalue(), media_type="text/csv",
+                        headers={"Content-Disposition": 'attachment; filename="mandi-prices.csv"'})
 
     @app.get("/api/trend")
     def get_trend(commodity: str = Query(...), market: str = Query("")):
