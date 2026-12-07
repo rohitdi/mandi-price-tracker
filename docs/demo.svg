@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 0 760 300" role="img" aria-label="mandi-price-tracker terminal preview">
+  <rect width="760" height="300" rx="12" fill="#0f172a"/>
+  <rect width="760" height="40" rx="12" fill="#1e293b"/>
+  <rect y="28" width="760" height="12" fill="#1e293b"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/>
+  <circle cx="44" cy="20" r="6" fill="#f59e0b"/>
+  <circle cx="64" cy="20" r="6" fill="#22c55e"/>
+  <text x="88" y="25" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">mandi-price-tracker</text>
+  <text x="736" y="25" text-anchor="end" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12">Python, FastAPI, SQLite</text>
+  <text x="24" y="84" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">$ mandi-price-tracker seed ; mandi-price-tracker serve --port 8002</text>
+  <text x="24" y="110" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">Seeded 8 sample mandi price record(s).</text>
+  <text x="24" y="136" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">GET /api/prices?district=Belagavi&amp;commodity=Onion -&gt; 200 OK (3 rows)</text>
+  <text x="24" y="162" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">  2026-12-01  Belagavi  Onion (Local)  Modal: INR 2200/q</text>
+  <text x="24" y="188" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">  2026-12-03  Belagavi  Onion (Local)  Modal: INR 2400/q</text>
+  <text x="24" y="214" fill="#4ade80" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">  2026-12-05  Belagavi  Onion (Local)  Modal: INR 2600/q</text>
+  <text x="24" y="240" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13.5">Source: Agmarknet / data.gov.in (GODL-India)</text>
+</svg>

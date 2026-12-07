@@ -1,0 +1,10 @@
+[
+  {"state": "Karnataka", "district": "Belagavi", "market": "Belagavi", "commodity": "Onion", "variety": "Local", "arrival_date": "2026-12-01", "min_price": 1800, "max_price": 2500, "modal_price": 2200},
+  {"state": "Karnataka", "district": "Belagavi", "market": "Belagavi", "commodity": "Onion", "variety": "Local", "arrival_date": "2026-12-03", "min_price": 1950, "max_price": 2700, "modal_price": 2400},
+  {"state": "Karnataka", "district": "Belagavi", "market": "Belagavi", "commodity": "Onion", "variety": "Local", "arrival_date": "2026-12-05", "min_price": 2100, "max_price": 2900, "modal_price": 2600},
+  {"state": "Karnataka", "district": "Dharwad", "market": "Hubballi", "commodity": "Onion", "variety": "Telagi", "arrival_date": "2026-12-05", "min_price": 1900, "max_price": 2650, "modal_price": 2350},
+  {"state": "Karnataka", "district": "Bengaluru", "market": "Bengaluru", "commodity": "Tomato", "variety": "Hybrid", "arrival_date": "2026-12-01", "min_price": 1400, "max_price": 2000, "modal_price": 1750},
+  {"state": "Karnataka", "district": "Bengaluru", "market": "Bengaluru", "commodity": "Tomato", "variety": "Hybrid", "arrival_date": "2026-12-05", "min_price": 1600, "max_price": 2200, "modal_price": 1950},
+  {"state": "Karnataka", "district": "Belagavi", "market": "Gokak", "commodity": "Maize", "variety": "Yellow", "arrival_date": "2026-12-05", "min_price": 2050, "max_price": 2250, "modal_price": 2150},
+  {"state": "Maharashtra", "district": "Nashik", "market": "Lasalgaon", "commodity": "Onion", "variety": "Red", "arrival_date": "2026-12-05", "min_price": 2200, "max_price": 3000, "modal_price": 2700}
+]
