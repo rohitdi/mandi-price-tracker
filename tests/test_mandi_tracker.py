@@ -1,5 +1,7 @@
 """Tests for mandi-price-tracker (mocked data.gov.in API, zero live network)."""
 
+import csv
+import io
 from pathlib import Path
 from unittest.mock import MagicMock
 from fastapi.testclient import TestClient
@@ -89,3 +91,20 @@ def test_fastapi_endpoints_with_auto_seeded_sample(tmp_path: Path):
     r_sync = client.post("/api/sync")
     assert r_sync.status_code == 200
     assert r_sync.json()["status"] == "missing_key"
+
+def test_filtered_csv_matches_search_results(tmp_path: Path):
+    client = TestClient(create_app(tmp_path / "csv.sqlite", sample_path=SAMPLE_JSON))
+    filters = {"district": "Belagavi", "commodity": "Onion"}
+    expected = client.get("/api/prices", params=filters).json()["records"]
+    response = client.get("/api/prices.csv", params=filters)
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/csv")
+    assert response.headers["content-disposition"] == 'attachment; filename="mandi-prices.csv"'
+    rows = list(csv.DictReader(io.StringIO(response.text)))
+    assert len(rows) == 3
+    assert rows == [{key: str(value) for key, value in row.items()} for row in expected]
+
+    empty = client.get("/api/prices.csv", params={"market": "unknown market"})
+    reader = csv.DictReader(io.StringIO(empty.text))
+    assert reader.fieldnames == list(rows[0])
+    assert list(reader) == []
