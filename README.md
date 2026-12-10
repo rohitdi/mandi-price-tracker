@@ -37,6 +37,14 @@ mandi-price-tracker seed
 mandi-price-tracker serve --port 8002
 ```
 
+Check the latest cached modal price for each matching market and variety against a threshold:
+
+```bash
+mandi-price-tracker alert --commodity Onion --above 2500
+```
+
+This reports prices strictly above the threshold in INR per quintal, using the existing case-insensitive commodity search. Older prices for the same market/variety are ignored. It reads local history only: run `fetch` first to refresh it. An empty cache or no matching prices prints a no-alert message. Successful checks exit 0; invalid arguments exit 2. This does not schedule checks or send notifications.
+
 Fetch live records (after adding `DATA_GOV_API_KEY` to `.env`):
 
 ```bash
