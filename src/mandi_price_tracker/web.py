@@ -32,10 +32,14 @@ HTML_PAGE = """<!doctype html>
   <div id="banner" class="banner"></div>
   <div class="card">
     <div class="filters">
-      <input id="state" placeholder="State (e.g. Karnataka)" />
-      <input id="district" placeholder="District (e.g. Belagavi)" />
-      <input id="market" placeholder="Market" />
-      <input id="commodity" placeholder="Commodity (e.g. Onion)" />
+      <input id="state" list="state-options" placeholder="State (e.g. Karnataka)" />
+      <datalist id="state-options"></datalist>
+      <input id="district" list="district-options" placeholder="District (e.g. Belagavi)" />
+      <datalist id="district-options"></datalist>
+      <input id="market" list="market-options" placeholder="Market" />
+      <datalist id="market-options"></datalist>
+      <input id="commodity" list="commodity-options" placeholder="Commodity (e.g. Onion)" />
+      <datalist id="commodity-options"></datalist>
       <button onclick="loadData()">Search</button>
       <button style="background:#0369a1;" onclick="syncNow()">Sync data.gov.in</button>
     </div>
@@ -64,6 +68,11 @@ async function loadData() {
   });
   const res = await fetch("/api/prices?" + qs.toString());
   const data = await res.json();
+  for (const field of ["state", "district", "market", "commodity"]) {
+    const list = document.getElementById(field + "-options");
+    const values = data.filters[field + "s"];
+    list.replaceChildren(...values.map(value => new Option(value, value)));
+  }
   document.getElementById("export").href = "/api/prices.csv?" + qs.toString();
   document.getElementById("rows").innerHTML = data.records.map(r =>
     `<tr><td>${r.arrival_date}</td><td>${r.state}</td><td>${r.district}</td><td>${r.market}</td><td>${r.commodity} (${r.variety})</td><td>₹${r.min_price}</td><td><strong>₹${r.modal_price}</strong></td><td>₹${r.max_price}</td></tr>`
