@@ -108,3 +108,13 @@ def test_filtered_csv_matches_search_results(tmp_path: Path):
     reader = csv.DictReader(io.StringIO(empty.text))
     assert reader.fieldnames == list(rows[0])
     assert list(reader) == []
+
+
+def test_price_filter_suggestions(tmp_path: Path):
+    client = TestClient(create_app(tmp_path / "web.sqlite", sample_path=SAMPLE_JSON))
+    page = client.get("/").text
+    filters = client.get("/api/prices").json()["filters"]
+    for field in ("state", "district", "market", "commodity"):
+        assert filters[field + "s"]
+        assert f'<input id="{field}" list="{field}-options"' in page
+        assert f'<datalist id="{field}-options">' in page
